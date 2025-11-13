@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jangan Menjadi Fomo</title>
+    <!-- Memuat Tailwind CSS untuk styling yang cepat dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Gaya kustom untuk latar belakang dan font */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc; /* Latar belakang sangat lembut */
+            transition: background-color 0.5s ease;
+        }
+        /* Mengatur tinggi penuh untuk konten agar terpusat di tengah layar */
+        .full-screen-center {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        /* Gaya untuk kartu konten */
+        .card {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        /* Animasi masuk tombol */
+        .btn-enter {
+            animation: pulse-grow 2s infinite;
+        }
+        @keyframes pulse-grow {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+        /* Animasi untuk konten */
+        .content-transition {
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app-container" class="full-screen-center">
+        <!-- Konten aplikasi akan dimuat di sini oleh JavaScript -->
+
+        <!-- LAYAR AWAL (Default) -->
+        <div id="initial-screen" class="text-center">
+            <h1 class="text-5xl font-extrabold text-indigo-700 mb-6 tracking-tight">
+                Jangan Menjadi Fomo
+            </h1>
+            <p class="text-xl text-gray-600 mb-10 max-w-lg mx-auto">
+                Temukan kedamaian batin dan fokus pada dirimu sendiri.
+            </p>
+            <button id="enter-button" class="btn-enter bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-12 rounded-full shadow-lg transition duration-300 ease-in-out transform hover:scale-105 active:scale-95">
+                Masuk
+            </button>
+        </div>
+
+        <!-- LAYAR UTAMA (Disembunyikan saat awal) -->
+        <div id="main-menu" class="hidden card w-full max-w-4xl p-8 md:p-12 bg-white rounded-3xl">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-3 border-gray-200">
+                Fokus Pada Diri Sendiri
+            </h2>
+
+            <!-- Area Tombol Menu -->
+            <div id="menu-buttons" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <!-- Tombol 1: Apa itu Fomo? -->
+                <button data-content-id="fomo-definition" class="menu-btn bg-purple-500 hover:bg-purple-600 text-white font-semibold py-4 px-6 rounded-xl shadow-md transition duration-200 transform hover:translate-y-[-2px] active:translate-y-0 text-left">
+                    <span class="text-xl font-bold block">1. Apa itu Fomo?</span>
+                    <span class="text-sm opacity-90">Definisi dan arti</span>
+                </button>
+                <!-- Tombol 2: Ciri-ciri Fomo -->
+                <button data-content-id="fomo-characteristics" class="menu-btn bg-indigo-500 hover:bg-indigo-600 text-white font-semibold py-4 px-6 rounded-xl shadow-md transition duration-200 transform hover:translate-y-[-2px] active:translate-y-0 text-left">
+                    <span class="text-xl font-bold block">2. Ciri-Ciri Fomo</span>
+                    <span class="text-sm opacity-90">Tanda-tanda yang harus dikenali</span>
+                </button>
+                <!-- Tombol 3: Cara Mengatasi Fomo -->
+                <button data-content-id="fomo-solution" class="menu-btn bg-green-500 hover:bg-green-600 text-white font-semibold py-4 px-6 rounded-xl shadow-md transition duration-200 transform hover:translate-y-[-2px] active:translate-y-0 text-left">
+                    <span class="text-xl font-bold block">3. Atasi Fomo</span>
+                    <span class="text-sm opacity-90">Langkah-langkah praktis</span>
+                </button>
+            </div>
+
+            <!-- Area Konten (Akan diisi berdasarkan tombol yang diklik) -->
+            <div id="content-area" class="content-transition p-6 bg-gray-50 border border-gray-200 rounded-xl min-h-48">
+                <p class="text-lg text-gray-500 italic">
+                    Silakan klik salah satu tombol di atas untuk mengetahui lebih lanjut tentang FOMO dan cara mengatasinya.
+                </p>
+            </div>
+            
+             <!-- Tombol Kembali ke Awal -->
+            <button id="back-button" class="mt-6 text-sm text-gray-500 hover:text-gray-700 transition duration-150 flex items-center">
+                 <!-- Ikon panah kembali (SVG) -->
+                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 mr-1">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
+                </svg>
+                Kembali ke Layar Awal
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Data konten dalam Bahasa Indonesia
+        const contentData = {
+            'fomo-definition': {
+                title: "Apa Itu FOMO?",
+                text: "Fomo adalah tindakan seseorang yang tidak ingin tertinggal oleh tren, *challenge*, pengalaman, atau informasi terbaru yang ada di aplikasi sosial media seperti TikTok dan lain-lain. Biasanya, fomo berupa perasaan cemas dan takut yang ada di dalam diri seseorang jika dia tidak mengikuti hal-hal tersebut. Ini adalah singkatan dari *Fear of Missing Out*.",
+                bgColor: "bg-purple-100",
+                textColor: "text-purple-800"
+            },
+            'fomo-characteristics': {
+                title: "Ciri-Ciri Orang yang Mengalami FOMO",
+                text: "1. Selalu mengecek ponsel tepat ketika bangun tidur bahkan sebelum tidur seakan tidak mau ketinggalan berita apapun.<br>2. Lebih peduli dengan media sosial daripada kehidupan nyata akibatnya muncul keinginan untuk diakui orang lain di dunia maya.<br>3. Selalu ingin tahu kehidupan orang lain, sering membandingkan diri dengan pencapaian orang lain di media sosial.",
+                bgColor: "bg-indigo-100",
+                textColor: "text-indigo-800"
+            },
+            'fomo-solution': {
+                title: "Bagaimana Cara Mengatasi FOMO?",
+                text: "Untuk mengatasi fomo, batasi penggunaan media sosial, fokus pada diri sendiri dan tujuan pribadi, perbanyak interaksi sosial di dunia nyata, serta latih rasa syukur dan hargai diri sendiri. Mengatasi fomo juga melibatkan menerima bahwa tidak semua hal bisa dilakukan, mengelola pikiran negatif, dan meluangkan waktu untuk diri sendiri (*JOMO* - *Joy of Missing Out*).",
+                bgColor: "bg-green-100",
+                textColor: "text-green-800"
+            }
+        };
+
+        // DOM Element References
+        const initialScreen = document.getElementById('initial-screen');
+        const mainMenu = document.getElementById('main-menu');
+        const enterButton = document.getElementById('enter-button');
+        const menuButtons = document.querySelectorAll('.menu-btn');
+        const contentArea = document.getElementById('content-area');
+        const backButton = document.getElementById('back-button');
+
+        // Fungsi untuk menampilkan layar utama
+        const showMainMenu = () => {
+            initialScreen.classList.add('hidden');
+            mainMenu.classList.remove('hidden');
+            // Reset content area when entering main menu
+            contentArea.innerHTML = `
+                <p class="text-lg text-gray-500 italic">
+                    Silakan klik salah satu tombol di atas untuk mengetahui lebih lanjut tentang FOMO dan cara mengatasinya.
+                </p>
+            `;
+            contentArea.className = 'content-transition p-6 bg-gray-50 border border-gray-200 rounded-xl min-h-48';
+        };
+
+        // Fungsi untuk kembali ke layar awal
+        const showInitialScreen = () => {
+            mainMenu.classList.add('hidden');
+            initialScreen.classList.remove('hidden');
+        };
+
+        // Fungsi untuk menampilkan konten spesifik
+        const displayContent = (contentId) => {
+            const data = contentData[contentId];
+            if (!data) return;
+
+            // Membuat efek fade out / transisi
+            contentArea.style.opacity = '0';
+
+            setTimeout(() => {
+                // Hapus kelas warna lama dan tambahkan kelas warna baru untuk tema yang kohesif
+                const currentBgClass = contentArea.className.match(/bg-\w+-\d+/g) || ['bg-gray-50'];
+                const currentTextClass = contentArea.className.match(/text-\w+-\d+/g) || ['text-gray-500'];
+
+                contentArea.classList.remove(...currentBgClass, ...currentTextClass, 'border-gray-200');
+                contentArea.classList.add(data.bgColor, data.textColor, `border-${contentId.split('-')[1]}-200`);
+
+
+                // Isi konten baru
+                contentArea.innerHTML = `
+                    <h3 class="text-2xl font-bold mb-3">${data.title}</h3>
+                    <p class="leading-relaxed">${data.text}</p>
+                `;
+
+                // Fade in konten baru
+                contentArea.style.opacity = '1';
+            }, 250); // Waktu tunda harus sama dengan durasi transisi
+        };
+
+        // Event Listeners
+        enterButton.addEventListener('click', showMainMenu);
+        backButton.addEventListener('click', showInitialScreen);
+
+        menuButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const contentId = e.currentTarget.getAttribute('data-content-id');
+                displayContent(contentId);
+            });
+        });
+        
+        // Inisiasi saat halaman dimuat
+        // Memastikan hanya layar awal yang terlihat saat pertama kali dimuat
+        window.onload = () => {
+            initialScreen.classList.remove('hidden');
+            mainMenu.classList.add('hidden');
+        };
+
+    </script>
+</body>
+</html>
